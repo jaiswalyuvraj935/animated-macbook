@@ -1,21 +1,22 @@
 import useMacbookStore from "../store";
 import clsx from "clsx";
-import {Canvas} from "@react-three/fiber";
-import {OrbitControls} from "@react-three/drei";
+import { Canvas } from "@react-three/fiber";
+import { OrbitControls } from "@react-three/drei";
 import MacbookModel14 from "./models/Macbook-14.jsx";
-import {useMediaQuery} from "react-responsive";
+import { useMediaQuery } from "react-responsive";
+import StudioLights from "./StudioLights.jsx";
 
 const ProductViewer = () => {
     const { color, scale, setColor, setScale } = useMacbookStore();
 
-    const isMobile = useMediaQuery({ query: '(max-width: 1024px)'});
+    const isMobile = useMediaQuery({ query: '(max-width: 1024px)' });
 
     return (
         <section id="product-viewer">
             <h2>Take a closer look.</h2>
 
             <div className="controls">
-                {/*<p className="info">Macbook Pro | Available in 14" & 16" in Space Gray & Dark colors</p>*/}
+                {<p className="info">Macbook Pro | Available in 14" & 16" in Space Gray & Dark colors</p>}
 
                 <div className="flex-center gap-5 mt-5">
                     <div className="color-control">
@@ -46,12 +47,12 @@ const ProductViewer = () => {
                 </div>
             </div>
 
-            <Canvas id="canvas" camera={{ position: [0, 2, 5], fov: 50, near: 0.1, far: 100}}>
-                <ambientLight intensity={0.5} />
+            <Canvas id="canvas" camera={{ position: [0, 2, 5], fov: 50, near: 0.1, far: 100 }}>
+                <StudioLights/>
                 <directionalLight position={[10, 10, 5]} intensity={1} />
 
                 <MacbookModel14 scale={isMobile ? scale - 0.03 : scale} />
-                <OrbitControls enablePan={false} enableZoom={true} />
+                <OrbitControls enablePan={false} enableZoom={false} />
             </Canvas>
         </section>
     )
